@@ -13,6 +13,8 @@ The Ledger takes the place of the ESP behind `heartwood-bridge`: the host delive
 NIP-44 decrypt → NIP-46 dispatch → re-encrypt → sign the kind:24133 envelope — then returns the
 `SIGN_ENVELOPE_RESPONSE` (`0x35`) JSON. The host never sees plaintext or key material.
 
+**Needs:** A Ledger Nano S Plus or the Speculos emulator, Rust to build, and heartwood-bridge on a host with Nostr relay access. No money, no account.
+
 ## Why this works
 
 - **Same identity.** The master key is the BIP-32 node at `m/44'/1237'/727'/0'/0'` — the exact path

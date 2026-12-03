@@ -9,6 +9,8 @@
 > sideload only. Nano S+ is the only target built and tested; Nano X is listed
 > in the manifest but untested, and Stax and Flex are not targeted.
 
+Needs: A Ledger Nano S Plus or the Speculos emulator, Rust to build, and heartwood-bridge on a host with Nostr relay access. No money, no account.
+
 It is for people already running the [Heartwood](https://github.com/forgesworn/heartwood)
 Nostr signer stack who want the ESP32/ESP8266 hardware replaced with a Ledger
 they may already own. It shares its NIP-44, NIP-46, derivation and identity
