@@ -16,7 +16,7 @@ checkout).
 | Command | Purpose |
 |---------|---------|
 | `./scripts/e2e.sh` | Build for Nano S+, boot Speculos, run the host interop driver: the gate for any change |
-| `docker run --rm -v "$(dirname "$PWD")":/ws -w /ws/heartwood-ledger ghcr.io/ledgerhq/ledger-app-builder/ledger-app-builder:5.3.17 cargo ledger build nanosplus` | Build only |
+| `docker run --rm -v "$(dirname "$PWD")":/ws -w /ws/heartwood-ledger ghcr.io/ledgerhq/ledger-app-builder/ledger-app-builder:5.8.2 cargo ledger build nanosplus` | Build only |
 | `cd host && cargo run --release` | Run the host driver against an already-running Speculos (APDU port `SPECULOS_ADDR`, default `127.0.0.1:9999`; REST API `SPECULOS_API`, default `127.0.0.1:5000`) |
 
 Build and e2e need Docker (the Ledger toolchain and Speculos run in

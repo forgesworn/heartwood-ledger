@@ -5,12 +5,11 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 WS_DIR="$(dirname "$PWD")"   # parent mount so ../heartwood-esp32/common resolves
-# The builder is pinned. Its C SDK must match the locked Rust SDK crates
-# (ledger_device_sdk 1.36.0): builder 5.4.x stopped linking this app
-# (undefined symbol `_ram`), and 5.8.x forces nightly-2026-09-15 over
-# rust-toolchain.toml. 5.3.17 was `latest` at the last passing run. Move the
-# pin and the SDK crates together.
-BUILDER="ghcr.io/ledgerhq/ledger-app-builder/ledger-app-builder:5.3.17@sha256:036d9fd1a264a068ea20f2d0edc962ecdbf1bf5861ef75215924abd77f93bf29"
+# The builder is pinned by digest. Its C SDK, Rust toolchain and the locked
+# Rust SDK crates (ledger_device_sdk) must move together: the builder sets
+# RUSTUP_TOOLCHAIN, overriding rust-toolchain.toml, so keep that file naming
+# the same nightly so local builds outside the container match.
+BUILDER="ghcr.io/ledgerhq/ledger-app-builder/ledger-app-builder:5.8.2@sha256:cbc9060fe2e2a4adf6ba9ba7968a694cdb75323e1fb912d8f53e8cdb970ce346"
 SPECULOS="ghcr.io/ledgerhq/speculos:latest"
 SEED="abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about"
 ELF="target/nanosplus/release/heartwood-ledger"
