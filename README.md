@@ -33,11 +33,11 @@ NIP-44 decrypt → NIP-46 dispatch → re-encrypt → sign the kind:24133 envelo
 
 ```sh
 docker run --rm -v "$(dirname "$PWD")":/ws -w /ws/heartwood-ledger \
-  ghcr.io/ledgerhq/ledger-app-builder/ledger-app-builder:5.3.17 \
+  ghcr.io/ledgerhq/ledger-app-builder/ledger-app-builder:5.8.2 \
   cargo ledger build nanosplus
 ```
 
-Use builder 5.3.17, the version `scripts/e2e.sh` pins: later builders do not match the
+Use builder 5.8.2, the version `scripts/e2e.sh` pins: other builders may not match the
 locked Ledger SDK crates.
 
 Clone [heartwood-esp32](https://github.com/forgesworn/heartwood-esp32) next to this checkout first;
