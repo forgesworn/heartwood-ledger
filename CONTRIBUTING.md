@@ -23,7 +23,7 @@ Heartwood ecosystem.
 | Command | Purpose |
 |---------|---------|
 | `./scripts/e2e.sh` | Build + full Speculos proof (the gate for any change) |
-| `docker run --rm -v "$(dirname "$PWD")":/ws -w /ws/heartwood-ledger ghcr.io/ledgerhq/ledger-app-builder/ledger-app-builder:latest cargo ledger build nanosplus` | Build only |
+| `docker run --rm -v "$(dirname "$PWD")":/ws -w /ws/heartwood-ledger ghcr.io/ledgerhq/ledger-app-builder/ledger-app-builder:5.3.17 cargo ledger build nanosplus` | Build only |
 | `cd host && cargo run --release` | Host driver against an already-running Speculos |
 
 ## Making Changes
