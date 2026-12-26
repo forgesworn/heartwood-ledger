@@ -47,8 +47,9 @@ ledger_app.toml Ledger app manifest (device targets, SDK)
 - Curve operations go through the OS's cx syscalls via `heartwood-common`'s
   `ledger-backend` feature, not app-RAM implementations.
 - Commit using conventional commits (`type: description`); a server-side CI
-  check forbids the banned commit identity in tracked content and commit
-  authorship.
+  check fails if a tracked file, author or committer carries the word in the
+  `IDENTITY_GUARD_WORD` repository secret. Never write that word in a file,
+  commit, issue or pull request.
 
 ## Key Files
 
